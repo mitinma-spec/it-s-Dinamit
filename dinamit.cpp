@@ -17,7 +17,7 @@ public:
         tail = nullptr;
         size = 0;
     }
-    
+
     void push_front(int x){
         Node* p = new Node;
         p->znach = x;
@@ -50,5 +50,20 @@ public:
         size += 1;
     }
 
+    void print(){
+        if ((head == nullptr) && (tail == nullptr)){
+            cout << "empty" << endl;
+            return;
+        }
+        Node* cur = head;
+        while(cur != nullptr){
+            cout << "[" << cur->znach << "]";
+            if (cur != tail){
+                cout << " <-> ";
+            }
+            cur = cur->next;
+        }
+        cout << endl;
+    }
 
 };
