@@ -67,3 +67,12 @@ public:
     }
 
 };
+
+int main(){
+    TwoList list;
+    list.push_front(5); 
+    list.push_back(8);
+    list.push_front(2);
+    list.print();
+    return 0;
+}
