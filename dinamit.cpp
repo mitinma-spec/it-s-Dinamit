@@ -17,6 +17,22 @@ public:
         tail = nullptr;
         size = 0;
     }
+    
+    void push_front(int x){
+        Node* p = new Node;
+        p->znach = x;
+        p->prev = nullptr;
+        if (head == nullptr){
+            head = p;
+            tail = p;
+            p-> next = nullptr;
+        }else{
+            head->prev = p;
+            p->next = head;
+            head = p;
+        }
+        size += 1;
+    }
 
     void push_back(int x){
         Node* p = new Node;
@@ -33,4 +49,6 @@ public:
         }
         size += 1;
     }
+
+
 };
