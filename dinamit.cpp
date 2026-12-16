@@ -61,7 +61,7 @@ public:
             tail = nullptr;
         } else{
             Node* p = head;
-            p->next = head;
+            head = head->next;
             delete p;
             head->prev = nullptr;
         }
