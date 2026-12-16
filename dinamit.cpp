@@ -66,6 +66,13 @@ public:
         cout << endl;
     }
 
+    int getsize(){
+        return size;
+    }
+
+    bool itEmpty(){
+        return size == 0;
+    }
 };
 
 int main(){
