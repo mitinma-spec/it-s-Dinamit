@@ -68,6 +68,24 @@ public:
         size -= 1;
     }
 
+    void pop_back(){
+        if (size == 0){
+            return;
+        }
+        if (size == 1){
+            Node* p = tail;
+            delete p;
+            head = nullptr;
+            tail = nullptr;
+        } else{
+            Node* p = tail;
+            tail = tail->prev;
+            delete p;
+            tail->next = nullptr;
+        }
+        size -= 1;
+    }
+
     void print(){
         if ((head == nullptr) && (tail == nullptr)){
             cout << "empty" << endl;
@@ -98,6 +116,10 @@ int main(){
     list.push_front(5); 
     list.push_back(8);
     list.push_front(2);
+    list.print();
+    cout << list.getsize() << endl;
+    cout << list.itEmpty() << endl;
+    list.pop_back();
     list.print();
     cout << list.getsize() << endl;
     cout << list.itEmpty() << endl;
