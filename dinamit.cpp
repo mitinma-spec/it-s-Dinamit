@@ -50,6 +50,24 @@ public:
         size += 1;
     }
 
+    void pop_front(){
+        if (size == 0){
+            return;
+        }
+        if (size == 1){
+            Node* p = head;
+            delete p;
+            head = nullptr;
+            tail = nullptr;
+        } else{
+            Node* p = head;
+            p->next = head;
+            delete p;
+            head->prev = nullptr;
+        }
+        size -= 1;
+    }
+
     void print(){
         if ((head == nullptr) && (tail == nullptr)){
             cout << "empty" << endl;
@@ -81,5 +99,7 @@ int main(){
     list.push_back(8);
     list.push_front(2);
     list.print();
-    return 0;
+    cout << list.getsize() << endl;
+    cout << list.itEmpty() << endl;
+    return 0; 
 }
