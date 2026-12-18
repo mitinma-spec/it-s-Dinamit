@@ -119,6 +119,10 @@ public:
     bool itEmpty(){
         return size == 0;
     }
+
+    ~TwoList() {
+        clear();
+    }
 };
 
 int main(){
@@ -127,11 +131,10 @@ int main(){
     list.push_back(8);
     list.push_front(2);
     list.print();
-    cout << list.getsize() << endl;
-    cout << list.itEmpty() << endl;
-    list.pop_back();
+    list.clear();
+    list.print();
+    list.push_front(2);
     list.print();
     cout << list.getsize() << endl;
-    cout << list.itEmpty() << endl;
     return 0; 
 }
