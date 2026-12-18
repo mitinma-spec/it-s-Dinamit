@@ -11,6 +11,16 @@ private:
     Node* head;
     Node* tail;
     int size;
+    Node* getNode(int index){
+        if (index < 1 || index > size){
+            return nullptr;
+        }
+        Node* cur = head;
+        for (int i = 1; i < index; i++){
+            cur = cur->next;
+        }
+        return cur;
+    }
 public:
     TwoList(){
         head = nullptr;
@@ -120,6 +130,24 @@ public:
         return size == 0;
     }
 
+    void get(int index){
+        Node* p = getNode(index);
+        if (p == nullptr){
+            cout << "Ошибка, элемента по текущему адресу нет" << endl;
+            return;
+        }
+        cout << p->znach << endl;
+    }
+
+    void set(int index, int x){
+        Node* p = getNode(index);
+        if (p == nullptr){
+            cout << "Ошибка, невозможно поменять значение несуществующего узла" << endl;
+            return;
+        }
+        p->znach = x;
+    }
+
     ~TwoList() {
         clear();
     }
@@ -131,10 +159,14 @@ int main(){
     list.push_back(8);
     list.push_front(2);
     list.print();
+    list.get(0);
+    list.set(6, 7);
+    list.print();
+/*     list.print();
     list.clear();
     list.print();
     list.push_front(2);
-    list.print();
+    list.print(); */
     cout << list.getsize() << endl;
     return 0; 
 }
