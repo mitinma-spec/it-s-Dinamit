@@ -102,6 +102,16 @@ public:
         cout << endl;
     }
 
+    void clear(){
+        while(size > 0){
+            Node* cur = head;
+            head = head->next;
+            delete cur;
+            size -= 1;
+        }
+        tail = nullptr;
+    }
+
     int getsize(){
         return size;
     }
