@@ -1,4 +1,5 @@
 #include <iostream>
+#include <windows.h>
 using namespace std;
 struct Node {
     Node* prev;
@@ -148,19 +149,46 @@ public:
         p->znach = x;
     }
 
+    void insert(int index, int x){
+        if (index < 1 || index > size + 1){
+            cout << "По такому индексу невозможно вставить число" << endl;
+            return;
+        }
+        if (index == 1){
+            push_front(x);
+            return;
+        }
+        if (index == size + 1){
+            push_back(x);
+            return;
+        }
+        Node* cur = getNode(index);
+        Node* p = new Node;
+        Node* pre = cur->prev;
+        p->znach = x;
+        p->next = cur;
+        p->prev = cur->prev;
+        cur->prev = p;
+        pre->next = p;
+        size += 1;
+    }
+
     ~TwoList() {
         clear();
     }
 };
 
 int main(){
+    SetConsoleOutputCP(65001);
     TwoList list;
-    list.push_front(5); 
+    list.push_front(5);
     list.push_back(8);
     list.push_front(2);
     list.print();
     list.get(0);
     list.set(6, 7);
+    list.print();
+    list.insert(1, 9);
     list.print();
 /*     list.print();
     list.clear();
