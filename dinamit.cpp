@@ -173,6 +173,28 @@ public:
         size += 1;
     }
 
+    void remove_at(int index){
+        if (index < 1 ||  index > size){
+            cout << "Элементов по таким индексам нет, поэтому их нельзя удалить" << endl;
+            return;
+        }
+        if (index == size){
+            pop_back();
+            return;
+        }
+        if (index == 1){
+            pop_front();
+            return;
+        }
+        Node* cur = getNode(index);
+        Node* nex = cur->next;
+        Node* pre = cur->prev;
+        delete cur;
+        nex->prev = pre;
+        pre->next = nex;
+        size -= 1;
+    }
+
     ~TwoList() {
         clear();
     }
@@ -190,11 +212,13 @@ int main(){
     list.print();
     list.insert(1, 9);
     list.print();
+    list.remove_at(3);
+    list.print();
 /*     list.print();
     list.clear();
     list.print();
     list.push_front(2);
-    list.print(); */
-    cout << list.getsize() << endl;
+    list.print(); 
+    cout << list.getsize() << endl; */
     return 0; 
 }
