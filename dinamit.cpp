@@ -223,7 +223,7 @@ int main(){
     TwoList list;
     int a, b, count, need;
     string cmd, stroka, w;
-    while (cmd != "exit"){
+    while (true){
         a = 0; b = 0; cmd = ""; count = 0; need = -1;
         cout << "> ";
         getline(cin, stroka);
@@ -309,7 +309,9 @@ int main(){
             cout << "history: показать историю команд" << endl;
             cout << "help: список команд" << endl;
             cout << "exit: выход" << endl;
-        } else if (cmd != "exit"){
+        } else if (cmd == "exit"){ 
+            break; 
+        } else {
             cout << "Такой команды нет, попробуйте еще раз" << endl;
         }
     }
