@@ -65,6 +65,7 @@ public:
 
     void pop_front(){
         if (size == 0){
+            cout << "Список пуст, удалить ничего нельзя" << endl;
             return;
         }
         if (size == 1){
@@ -83,6 +84,7 @@ public:
 
     void pop_back(){
         if (size == 0){
+            cout << "Список пуст, удалить ничего нельзя" << endl;
             return;
         }
         if (size == 1){
@@ -219,16 +221,21 @@ public:
 int main(){
     SetConsoleOutputCP(65001);
     TwoList list;
-    int a, b;
-    int need = -1;
-    string cmd, stroka;
+    int a, b, count, need;
+    string cmd, stroka, w;
     while (cmd != "exit"){
-        a = 0; b = 0; cmd = "";
+        a = 0; b = 0; cmd = ""; count = 0; need = -1;
         cout << "> ";
         getline(cin, stroka);
         istringstream ss(stroka);
         ss >> cmd;
-        if (cmd == "pop_front" || cmd == "pop_back" || cmd == "size" || cmd == "empty" || cmd == "print" || cmd == "clear" || cmd == "help" || cmd == "exit"){
+        istringstream tmp(stroka);
+        tmp >> w;
+        while(tmp >> w){
+            count++;
+        }
+
+        if (cmd == "pop_front" || cmd == "pop_back" || cmd == "size" || cmd == "empty" || cmd == "print" || cmd == "clear" || cmd == "help" || cmd == "exit" || cmd == "history"){
             need = 0;
         }
         if (cmd == "push_front" || cmd == "push_back" || cmd == "remove_at" || cmd == "find" || cmd == "get"){
@@ -237,8 +244,26 @@ int main(){
         if (cmd == "insert" || cmd == "set" ){
             need = 2;
         }
-        ss >> a;
-        ss >> b;
+        
+        if (need != -1 && count != need){
+            cout << "Неверное количество аргументов" << endl;
+            continue;
+        }
+
+        if (need >= 1){
+            ss >> a;
+        }
+
+        if (need == 2){
+            ss >> b;
+        }
+        
+
+        if(need >= 1 && ss.fail()){
+            cout << "Введено не число"<< endl;
+            continue;
+        }
+
         if (cmd == "push_front"){
             list.push_front(a);
         } else if (cmd == "push_back"){
@@ -283,7 +308,7 @@ int main(){
             cout << "clear: сбросить список" << endl;
             cout << "history: показать историю команд" << endl;
             cout << "help: список команд" << endl;
-            cout << " exit: выход" << endl;
+            cout << "exit: выход" << endl;
         } else if (cmd != "exit"){
             cout << "Такой команды нет, попробуйте еще раз" << endl;
         }
