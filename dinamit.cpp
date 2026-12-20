@@ -220,6 +220,7 @@ int main(){
     SetConsoleOutputCP(65001);
     TwoList list;
     int a, b;
+    int need = -1;
     string cmd, stroka;
     while (cmd != "exit"){
         a = 0; b = 0; cmd = "";
@@ -227,6 +228,15 @@ int main(){
         getline(cin, stroka);
         istringstream ss(stroka);
         ss >> cmd;
+        if (cmd == "pop_front" || cmd == "pop_back" || cmd == "size" || cmd == "empty" || cmd == "print" || cmd == "clear" || cmd == "help" || cmd == "exit"){
+            need = 0;
+        }
+        if (cmd == "push_front" || cmd == "push_back" || cmd == "remove_at" || cmd == "find" || cmd == "get"){
+            need = 1;
+        }
+        if (cmd == "insert" || cmd == "set" ){
+            need = 2;
+        }
         ss >> a;
         ss >> b;
         if (cmd == "push_front"){
@@ -257,6 +267,23 @@ int main(){
             list.set(a, b);
         } else if (cmd == ""){
             continue;
+        } else if (cmd == "help"){
+            cout << "push_front <значение>: добавить значение в начало" << endl;
+            cout << "push_back <значение>: добавить значение в конец" << endl;
+            cout << "insert <индекс> <значение>: вставить на позицию" << endl;
+            cout << "pop_front: удалить первое значение" << endl;
+            cout << "pop_back: удалить последнее значение" << endl;
+            cout << "remove_at <индекс>: удалить значение по индексу " << endl;
+            cout << "find <значение>: найти индекс значения" << endl;
+            cout << "get <индекс>: показать элемент по индексу" << endl;
+            cout << "set <индекс> <значение>: заменить значение по заданному индексу" << endl;
+            cout << "size: размер списка" << endl;
+            cout << "empty: проверка на пустой список" << endl;
+            cout << "print: вывод двусвязного списка" << endl;
+            cout << "clear: сбросить список" << endl;
+            cout << "history: показать историю команд" << endl;
+            cout << "help: список команд" << endl;
+            cout << " exit: выход" << endl;
         } else if (cmd != "exit"){
             cout << "Такой команды нет, попробуйте еще раз" << endl;
         }
