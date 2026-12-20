@@ -195,6 +195,20 @@ public:
         size -= 1;
     }
 
+    void find(int x){
+        Node* cur = head;
+        int i = 1;
+        while (cur != nullptr){
+            if (cur->znach == x){
+                cout << "Индкес числа которое вы ищите = " << i << endl;
+                return;
+            }
+            i += 1;
+            cur = cur->next;
+        }
+        cout << "Такого числа нет в списке" << endl;
+    }
+
     ~TwoList() {
         clear();
     }
@@ -207,6 +221,7 @@ int main(){
     list.push_back(8);
     list.push_front(2);
     list.print();
+    list.find(5);
     list.get(0);
     list.set(6, 7);
     list.print();
@@ -214,6 +229,8 @@ int main(){
     list.print();
     list.remove_at(3);
     list.print();
+    list.find(8);
+    list.find(10);
 /*     list.print();
     list.clear();
     list.print();
