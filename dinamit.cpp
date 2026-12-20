@@ -1,4 +1,6 @@
 #include <iostream>
+#include <string>
+#include <sstream>
 #include <windows.h>
 using namespace std;
 struct Node {
@@ -137,7 +139,7 @@ public:
             cout << "Ошибка, элемента по текущему адресу нет" << endl;
             return;
         }
-        cout << p->znach << endl;
+        cout << "По этому индекску находится число = " << p->znach << endl;
     }
 
     void set(int index, int x){
@@ -200,7 +202,7 @@ public:
         int i = 1;
         while (cur != nullptr){
             if (cur->znach == x){
-                cout << "Индкес числа которое вы ищите = " << i << endl;
+                cout << "Индкес числа которое вы ввели = " << i << endl;
                 return;
             }
             i += 1;
@@ -217,25 +219,48 @@ public:
 int main(){
     SetConsoleOutputCP(65001);
     TwoList list;
-    list.push_front(5);
-    list.push_back(8);
-    list.push_front(2);
-    list.print();
-    list.find(5);
-    list.get(0);
-    list.set(6, 7);
-    list.print();
-    list.insert(1, 9);
-    list.print();
-    list.remove_at(3);
-    list.print();
-    list.find(8);
-    list.find(10);
-/*     list.print();
-    list.clear();
-    list.print();
-    list.push_front(2);
-    list.print(); 
-    cout << list.getsize() << endl; */
+    int a, b;
+    string cmd, stroka;
+    while (cmd != "exit"){
+        a = 0; b = 0; cmd = "";
+        cout << "> ";
+        getline(cin, stroka);
+        istringstream ss(stroka);
+        ss >> cmd;
+        ss >> a;
+        ss >> b;
+        if (cmd == "push_front"){
+            list.push_front(a);
+        } else if (cmd == "push_back"){
+            list.push_back(a);
+        } else if (cmd == "pop_front"){
+            list.pop_front();
+        } else if (cmd == "pop_back"){
+            list.pop_back();
+        } else if (cmd == "print"){
+            list.print();
+        }  else if (cmd == "remove_at"){
+            list.remove_at(a);
+        } else if (cmd == "find"){
+            list.find(a);
+        } else if (cmd == "get"){
+            list.get(a);
+        } else if (cmd == "size"){
+            cout << "Длина двусвязного списка = " << list.getsize() << endl;
+        } else if (cmd == "empty"){
+            cout << list.itEmpty() << endl;
+        } else if (cmd == "clear"){
+            list.clear();
+        } else if (cmd == "insert"){
+            list.insert(a, b);
+        } else if (cmd == "set"){
+            list.set(a, b);
+        } else if (cmd == ""){
+            continue;
+        } else if (cmd != "exit"){
+            cout << "Такой команды нет, попробуйте еще раз" << endl;
+        }
+    }
+    cout << "Завершение работы программы" << endl;
     return 0; 
 }
