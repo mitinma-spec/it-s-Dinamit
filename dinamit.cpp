@@ -2,6 +2,7 @@
 #include <string>
 #include <sstream>
 #include <windows.h>
+#include <conio.h>
 using namespace std;
 struct Node {
     Node* prev;
@@ -218,6 +219,34 @@ public:
     }
 };
 
+string readLine(){
+    string s;
+    while(true){
+        int c = _getch();
+        if (c == 13){
+            cout << endl;
+            return s;
+        } else if (c == 8){
+            if (s.size() > 0){
+                s.pop_back();
+                cout << "\b \b";
+            }
+        } else if (c == 224){
+            c = _getch();
+            if (c == 72){
+
+            }
+            if (c == 80){
+
+            }
+        } else if (c >= 32 && c <= 126){
+            char ch = c;
+            s += ch;
+            cout << ch;
+        }
+    }
+}
+
 int main(){
     SetConsoleOutputCP(65001);
     TwoList list;
@@ -226,7 +255,7 @@ int main(){
     while (true){
         a = 0; b = 0; cmd = ""; count = 0; need = -1;
         cout << "> ";
-        getline(cin, stroka);
+        stroka =  readLine();
         istringstream ss(stroka);
         ss >> cmd;
         istringstream tmp(stroka);
