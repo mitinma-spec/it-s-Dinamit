@@ -219,8 +219,9 @@ public:
     }
 };
 
-string readLine(string history[100], int historycount, int ukaz){
+string readLine(string history[100], int historycount){
     string s;
+    int ukaz = historycount;
     while(true){
         int c = _getch();
         if (c == 13){
@@ -235,21 +236,25 @@ string readLine(string history[100], int historycount, int ukaz){
             c = _getch();
             if (c == 72 && ukaz > 0){
                 ukaz -= 1;
-                for(int i = 0; i < s.size(); i++){
+                while (s.size() > 0){
                     s.pop_back();
                     cout << "\b \b";
                 }
                 s = history[ukaz];
                 cout << s;
             }
-            if (c == 80){
-                if(historycount == 99){
-                    historycount = 0;
-                    cout << history[historycount] << endl;
-                } else {
-                    cout << history[historycount] << endl;
+            if (c == 80 && ukaz < historycount){
+                ukaz += 1; 
+                while (s.size() > 0){
+                    s.pop_back();
+                    cout << "\b \b";
                 }
-                historycount += 1;
+                if (ukaz == historycount){
+                    s = "";
+                } else{
+                    s = history[ukaz];
+                }
+                cout << s;
             }
         } else if (c >= 32 && c <= 126){
             char ch = c;
@@ -257,7 +262,8 @@ string readLine(string history[100], int historycount, int ukaz){
             cout << ch;
         }
     }
-}
+    }
+
 
 int main(){
     SetConsoleOutputCP(65001);
@@ -266,11 +272,10 @@ int main(){
     string cmd, stroka, w;
     string history[100];
     int historycount = 0;
-    ukaz = historycount;
     while (true){
         a = 0; b = 0; cmd = ""; count = 0; need = -1;
         cout << "> ";
-        stroka =  readLine(history, historycount, ukaz);
+        stroka =  readLine(history, historycount);
         if (stroka != "" && historycount != 100){
             history[historycount] = stroka;
             historycount += 1;

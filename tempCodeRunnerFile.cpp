@@ -1,0 +1,1 @@
+while(s.size() > 0)
