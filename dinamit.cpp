@@ -235,7 +235,7 @@ int main(){
             count++;
         }
 
-        if (cmd == "pop_front" || cmd == "pop_back" || cmd == "size" || cmd == "empty" || cmd == "print" || cmd == "clear" || cmd == "help" || cmd == "exit" || cmd == "history"){
+        if (cmd == "pop_front" || cmd == "pop_back" || cmd == "size" || cmd == "empty" || cmd == "print" || cmd == "clear" || cmd == "help" || cmd == "exit"){
             need = 0;
         }
         if (cmd == "push_front" || cmd == "push_back" || cmd == "remove_at" || cmd == "find" || cmd == "get"){
@@ -306,7 +306,6 @@ int main(){
             cout << "empty: проверка на пустой список" << endl;
             cout << "print: вывод двусвязного списка" << endl;
             cout << "clear: сбросить список" << endl;
-            cout << "history: показать историю команд" << endl;
             cout << "help: список команд" << endl;
             cout << "exit: выход" << endl;
         } else if (cmd == "exit"){ 
