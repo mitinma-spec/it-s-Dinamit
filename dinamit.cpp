@@ -219,7 +219,7 @@ public:
     }
 };
 
-string readLine(){
+string readLine(string history[100], int historycount, int ukaz){
     string s;
     while(true){
         int c = _getch();
@@ -233,11 +233,23 @@ string readLine(){
             }
         } else if (c == 224){
             c = _getch();
-            if (c == 72){
-
+            if (c == 72 && ukaz > 0){
+                ukaz -= 1;
+                for(int i = 0; i < s.size(); i++){
+                    s.pop_back();
+                    cout << "\b \b";
+                }
+                s = history[ukaz];
+                cout << s;
             }
             if (c == 80){
-
+                if(historycount == 99){
+                    historycount = 0;
+                    cout << history[historycount] << endl;
+                } else {
+                    cout << history[historycount] << endl;
+                }
+                historycount += 1;
             }
         } else if (c >= 32 && c <= 126){
             char ch = c;
@@ -250,12 +262,19 @@ string readLine(){
 int main(){
     SetConsoleOutputCP(65001);
     TwoList list;
-    int a, b, count, need;
+    int a, b, count, need, ukaz;
     string cmd, stroka, w;
+    string history[100];
+    int historycount = 0;
+    ukaz = historycount;
     while (true){
         a = 0; b = 0; cmd = ""; count = 0; need = -1;
         cout << "> ";
-        stroka =  readLine();
+        stroka =  readLine(history, historycount, ukaz);
+        if (stroka != "" && historycount != 100){
+            history[historycount] = stroka;
+            historycount += 1;
+        }
         istringstream ss(stroka);
         ss >> cmd;
         istringstream tmp(stroka);
