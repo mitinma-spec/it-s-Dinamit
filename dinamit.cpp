@@ -220,8 +220,10 @@ public:
 };
 
 string readLine(string history[100], int historycount){
-    string s;
+    string s, last[15];
     int ukaz = historycount;
+    int selected = -1;
+    string commands[15] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "find", "get", "set", "size", "empty", "print", "clear", "help", "exit"};
     while(true){
         int c = _getch();
         if (c == 13){
@@ -256,14 +258,42 @@ string readLine(string history[100], int historycount){
                 }
                 cout << s;
             }
+        } else if (c == 9){
+            int found = 0;
+            if (selected == -1) {
+                for (int i = 0; i < 15; i++) {
+                    if (commands[i].substr(0, s.size()) == s) {
+                        last[found] = commands[i];
+                        found += 1;
+                    }
+                }
+            }
+            
+            if (found == 1){
+                while (s.size() > 0){
+                    s.pop_back();
+                    cout << "\b \b";
+                }
+                s = last[found - 1];
+                cout << s;
+            } else if(found > 1){
+                while (s.size() > 0){
+                    s.pop_back();
+                    cout << "\b \b";
+                }
+                for(int i = 0; i < found; i++){
+                    cout <<  last[i] << " ";
+                }
+                cout << endl;
+                cout << "> " << s;
+            }
         } else if (c >= 32 && c <= 126){
             char ch = c;
             s += ch;
             cout << ch;
         }
     }
-    }
-
+}
 
 int main(){
     SetConsoleOutputCP(65001);
