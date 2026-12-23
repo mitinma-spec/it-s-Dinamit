@@ -220,12 +220,16 @@ public:
 };
 
 string readLine(string history[100], int historycount){
-    string s, last[15];
+    string s, last[14];
     int ukaz = historycount;
     int selected = -1;
-    string commands[15] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "find", "get", "set", "size", "empty", "print", "clear", "help", "exit"};
+    int found = 0;
+    string commands[14] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "find", "get", "set", "size", "print", "clear", "help", "exit"};
     while(true){
         int c = _getch();
+        if (c != 9){
+            selected = -1;
+        }
         if (c == 13){
             cout << endl;
             return s;
@@ -259,39 +263,36 @@ string readLine(string history[100], int historycount){
                 cout << s;
             }
         } else if (c == 9){
-            int found = 0;
             if (selected == -1) {
-                for (int i = 0; i < 15; i++) {
+                found = 0;
+                for (int i = 0; i < 14; i++) {
                     if (commands[i].substr(0, s.size()) == s) {
                         last[found] = commands[i];
                         found += 1;
                     }
                 }
+                if (found > 0){
+                    selected = 0;
+                }
+            } else {
+                selected += 1;
+                if (selected == found){
+                    selected = 0;
+                }
             }
-            
-            if (found == 1){
-                while (s.size() > 0){
+            if (selected != -1){
+                while(s.size() > 0){
                     s.pop_back();
                     cout << "\b \b";
                 }
-                s = last[found - 1];
+                s = last[selected];
                 cout << s;
-            } else if(found > 1){
-                while (s.size() > 0){
-                    s.pop_back();
-                    cout << "\b \b";
-                }
-                for(int i = 0; i < found; i++){
-                    cout <<  last[i] << " ";
-                }
-                cout << endl;
-                cout << "> " << s;
             }
         } else if (c >= 32 && c <= 126){
             char ch = c;
             s += ch;
             cout << ch;
-        }
+            }
     }
 }
 
@@ -341,7 +342,6 @@ int main(){
             ss >> b;
         }
         
-
         if(need >= 1 && ss.fail()){
             cout << "Введено не число"<< endl;
             continue;
@@ -349,46 +349,51 @@ int main(){
 
         if (cmd == "push_front"){
             list.push_front(a);
+            list.print();
         } else if (cmd == "push_back"){
             list.push_back(a);
+            list.print();
         } else if (cmd == "pop_front"){
             list.pop_front();
+            list.print();
         } else if (cmd == "pop_back"){
             list.pop_back();
+            list.print();
         } else if (cmd == "print"){
             list.print();
         }  else if (cmd == "remove_at"){
             list.remove_at(a);
+            list.print();
         } else if (cmd == "find"){
             list.find(a);
         } else if (cmd == "get"){
             list.get(a);
         } else if (cmd == "size"){
-            cout << "Длина двусвязного списка = " << list.getsize() << endl;
-        } else if (cmd == "empty"){
-            cout << list.itEmpty() << endl;
+            cout << "Длина списка = " << list.getsize() << endl;
         } else if (cmd == "clear"){
             list.clear();
+            cout << "Список очищен" << endl;
         } else if (cmd == "insert"){
             list.insert(a, b);
+            list.print();
         } else if (cmd == "set"){
             list.set(a, b);
+            list.print();
         } else if (cmd == ""){
             continue;
         } else if (cmd == "help"){
             cout << "push_front <значение>: добавить значение в начало" << endl;
             cout << "push_back <значение>: добавить значение в конец" << endl;
-            cout << "insert <индекс> <значение>: вставить на позицию" << endl;
             cout << "pop_front: удалить первое значение" << endl;
             cout << "pop_back: удалить последнее значение" << endl;
+            cout << "insert <индекс> <значение>: вставить на позицию" << endl;
             cout << "remove_at <индекс>: удалить значение по индексу " << endl;
             cout << "find <значение>: найти индекс значения" << endl;
             cout << "get <индекс>: показать элемент по индексу" << endl;
             cout << "set <индекс> <значение>: заменить значение по заданному индексу" << endl;
             cout << "size: размер списка" << endl;
-            cout << "empty: проверка на пустой список" << endl;
-            cout << "print: вывод двусвязного списка" << endl;
-            cout << "clear: сбросить список" << endl;
+            cout << "print: вывод списка" << endl;
+            cout << "clear: очистить список" << endl;
             cout << "help: список команд" << endl;
             cout << "exit: выход" << endl;
         } else if (cmd == "exit"){ 
