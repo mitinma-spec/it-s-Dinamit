@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <conio.h>
 using namespace std;
+
 struct Node{
     Node* prev;
     Node* next;
@@ -179,11 +180,11 @@ void remove_at(int index){
 }
 
 string readLine(string history[100], int historycount){
-    string s, last[14];
+    string s, last[11];
     int ukaz = historycount;
     int selected = -1;
     int found = 0;
-    string commands[14] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "set", "print", "clear", "help", "exit"};
+    string commands[11] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "set", "print", "clear", "help", "exit"};
     while(true){
         int c = _getch();
         if (c != 9){
@@ -224,7 +225,7 @@ string readLine(string history[100], int historycount){
         } else if (c == 9){
             if (selected == -1) {
                 found = 0;
-                for (int i = 0; i < 14; i++) {
+                for (int i = 0; i < 11; i++) {
                     if (commands[i].substr(0, s.size()) == s) {
                         last[found] = commands[i];
                         found += 1;
@@ -301,10 +302,6 @@ int main(){
             ss >> b;
         }
         
-        if(need >= 1 && ss.fail()){
-            cout << "Введен не символ"<< endl;
-            continue;
-        }
 
         if (cmd == "push_front"){
             push_front(a);
