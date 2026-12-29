@@ -8,7 +8,7 @@ using namespace std;
 struct Node{
     Node* prev;
     Node* next;
-    char znach;
+    string znach;
 };
 
 Node* head = nullptr;
@@ -28,7 +28,7 @@ Node* getNode(int index){
     
 
 
-void push_front(char x){
+void push_front(string x){
     Node* p = new Node;
     p->znach = x;
     p->prev = nullptr;
@@ -44,7 +44,7 @@ void push_front(char x){
     sizeSpiska += 1;
 }
 
-void push_back(char x){
+void push_back(string x){
     Node* p = new Node;
     p->znach = x;
     p->next = nullptr;
@@ -124,7 +124,7 @@ void clear(){
     tail = nullptr;
 }
 
-void set(int index, char x){
+void set(int index, string x){
     Node* p = getNode(index);
     if (p == nullptr){
         cout << "Ошибка, невозможно поменять значение несуществующего узла" << endl;
@@ -133,7 +133,7 @@ void set(int index, char x){
     p->znach = x;
 }
 
-void insert(int index, char x){
+void insert(int index, string x){
         if (index < 1 || index > sizeSpiska + 1){
             cout << "По такому индексу невозможно вставить символ" << endl;
             return;
@@ -258,13 +258,12 @@ string readLine(string history[100], int historycount){
 
 int main(){
     SetConsoleOutputCP(65001);
-    char a, b;
-    int count, need;
-    string cmd, stroka, w;
+    int count, need, a;
+    string cmd, stroka, w, b, c;
     string history[100];
     int historycount = 0;
     while (true){
-        a = 0; b = 0; cmd = ""; count = 0; need = -1;
+        a = 0; b = ""; cmd = ""; count = 0; need = -1;
         cout << "> ";
         stroka =  readLine(history, historycount);
         if (stroka != "" && historycount != 100){
@@ -294,20 +293,23 @@ int main(){
             continue;
         }
 
-        if (need >= 1){
+        if (need < 2 && cmd != "remove_at"){
+            ss >> c;
+        } else{
             ss >> a;
         }
 
         if (need == 2){
+            ss >> a;
             ss >> b;
         }
         
 
         if (cmd == "push_front"){
-            push_front(a);
+            push_front(c);
             print();
         } else if (cmd == "push_back"){
-            push_back(a);
+            push_back(c);
             print();
         } else if (cmd == "pop_front"){
             pop_front();
