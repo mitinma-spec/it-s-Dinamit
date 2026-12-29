@@ -293,14 +293,13 @@ int main(){
             continue;
         }
 
-        if (need < 2 && cmd != "remove_at"){
+        if (need == 1 && cmd != "remove_at"){
             ss >> c;
         } else{
             ss >> a;
         }
 
         if (need == 2){
-            ss >> a;
             ss >> b;
         }
         
