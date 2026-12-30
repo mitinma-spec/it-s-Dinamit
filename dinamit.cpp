@@ -183,7 +183,7 @@ string readLine(string history[100], int historycount){
     string s, last[11];
     int ukaz = historycount;
     int selected = -1;
-    int found = 0;
+    int found = 0; int j = 0;
     string commands[11] = {"push_front", "push_back", "insert", "pop_front", "pop_back", "remove_at", "set", "print", "clear", "help", "exit"};
     while(true){
         int c = _getch();
@@ -224,9 +224,13 @@ string readLine(string history[100], int historycount){
             }
         } else if (c == 9){
             if (selected == -1) {
+                while (j < s.size() && s[j] == ' '){
+                    j += 1;
+                }
                 found = 0;
+                int noprobel = s.size() - j;
                 for (int i = 0; i < 11; i++) {
-                    if (commands[i].substr(0, s.size()) == s) {
+                    if (commands[i].substr(0, noprobel) == s.substr(j)){
                         last[found] = commands[i];
                         found += 1;
                     }
